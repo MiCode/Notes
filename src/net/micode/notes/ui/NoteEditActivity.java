@@ -345,11 +345,13 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             if (time > mWorkingNote.getAlertDate()) {
                 // 提醒时间已过，显示已过期
                 mNoteHeaderHolder.tvAlertDate.setText(R.string.note_alert_expired);
-            } else {
-                // 未过期，显示相对剩余时间
-                mNoteHeaderHolder.tvAlertDate.setText(DateUtils.getRelativeTimeSpanString(
-                        mWorkingNote.getAlertDate(), time, DateUtils.MINUTE_IN_MILLIS));
-            }
+            } 
+            else {
+    // 显示实际提醒时间，避免不足整两小时时显示为“一小时后”
+    mNoteHeaderHolder.tvAlertDate.setText(DateUtils.formatDateTime(this,
+            mWorkingNote.getAlertDate(),
+            DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_TIME));
+}
             mNoteHeaderHolder.tvAlertDate.setVisibility(View.VISIBLE);
             mNoteHeaderHolder.ivAlertIcon.setVisibility(View.VISIBLE);
         } else {
