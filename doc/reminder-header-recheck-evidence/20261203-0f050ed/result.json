@@ -1,0 +1,50 @@
+{
+  "tested_production_sha": "0f050ed946e731a694a755455a791a8155aae4fb",
+  "run_id": "b_header_20261203_02",
+  "device_start": "2026-12-03 09:49:46 +0800",
+  "timezone": "Asia\/Shanghai",
+  "passed": 42,
+  "failures": 0,
+  "cases": [
+    {
+      "case": "01-two-hours",
+      "note_id": 23,
+      "preview": "12月3日 11:49",
+      "saved_header": "12月3日 11:49",
+      "expected_epoch_ms": 1796269740000,
+      "saved_epoch_ms": 1796269740000,
+      "saved_local": "2026-12-03 11:49:00 +0800",
+      "rotation_and_reopen_epoch_ms": 1796269740000,
+      "rotation_and_reopen_header": "12月3日 11:49"
+    },
+    {
+      "case": "02-tomorrow-nine",
+      "note_id": 23,
+      "preview": "12月4日 09:00",
+      "saved_header": "12月4日 09:00",
+      "expected_epoch_ms": 1796346000000,
+      "saved_epoch_ms": 1796346000000,
+      "saved_local": "2026-12-04 09:00:00 +0800",
+      "rotation_and_reopen_epoch_ms": 1796346000000,
+      "rotation_and_reopen_header": "12月4日 09:00"
+    },
+    {
+      "case": "03-custom",
+      "note_id": 23,
+      "preview": "2026年12月4日 18:25",
+      "saved_header": "12月4日 18:25",
+      "expected_epoch_ms": 1796379900000,
+      "saved_epoch_ms": 1796379900000,
+      "saved_local": "2026-12-04 18:25:00 +0800",
+      "rotation_and_reopen_epoch_ms": 1796379900000,
+      "rotation_and_reopen_header": "12月4日 18:25"
+    },
+    {
+      "case": "expired-fixture",
+      "saved_header": "已过期",
+      "saved_epoch_ms": 1796262503891,
+      "saved_local": "2026-12-03 09:48:23 +0800"
+    }
+  ],
+  "device_finish": "2026-12-03 09:50:26 +0800"
+}

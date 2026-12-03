@@ -1,0 +1,19 @@
+{
+  "tested_production_sha": "0f050ed946e731a694a755455a791a8155aae4fb",
+  "production_diff_empty": true,
+  "test_apk_sha256": "c10e649e4a44ed8f2cbf702269c5a4d0d12a2be8f339aff79be978883d8a7337",
+  "preliminary_app_apk_sha256": "bee23d376a7d3324d4dee7cc9b6f4fecd0d46cf93e303cc63d0db2d9ee282b58",
+  "app_apk_sha256": "553106fc0560aedb134ba9c81ffb2bcb7dcb364ef9c114472b80e33636a7f61c",
+  "final_run_id": "b_header_20261203_02",
+  "final_app_build_command": "gradlew.bat clean assembleDebug lintDebug --console=plain",
+  "lint_errors": 0,
+  "lint_warnings": 133,
+  "run_id": "b_header_20261203_02",
+  "device_test_start": "2026-12-03 09:49:46 +0800",
+  "device_test_finish": "2026-12-03 09:50:26 +0800",
+  "device": "Android API 36 Google Play x86_64, 1080x1920",
+  "timezone": "Asia/Shanghai",
+  "test_harness_sha256": "519cc0224ebf0be4e4f53d40cfedc4388e1d6a17d624d0c9a4401127f3a9d9a5",
+  "installed_app_apk_sha256": "553106fc0560aedb134ba9c81ffb2bcb7dcb364ef9c114472b80e33636a7f61c",
+  "installed_app_hash_verified": true
+}

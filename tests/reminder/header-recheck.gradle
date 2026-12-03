@@ -1,0 +1,17 @@
+// Focused API-36 reminder-header test; production source/resource/Manifest stay unchanged.
+// gradlew -I tests/reminder/header-recheck.gradle assembleDebug assembleDebugAndroidTest
+gradle.beforeProject { project ->
+    project.afterEvaluate {
+        if (project.plugins.hasPlugin('com.android.application')) {
+            project.android {
+                defaultConfig { testInstrumentationRunner 'net.micode.notes.tests.ReminderHeaderRecheck' }
+                sourceSets {
+                    androidTest {
+                        java.srcDirs = ['tests/reminder/header']
+                        manifest.srcFile 'tests/reminder/AndroidManifest.xml'
+                    }
+                }
+            }
+        }
+    }
+}
