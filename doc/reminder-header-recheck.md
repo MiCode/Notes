@@ -1,4 +1,4 @@
-# 提醒标题修复复测记录
+# 提醒标题修复独立场景复测记录（B 胡嘉豪）
 
 记录人：胡嘉豪　202430224010。执行日期：2026-12-03。结论：**本轮 42 个设备断言通过，0 失败**；三个未来提醒场景的预览与保存标题表示相同日期、时刻，未出现错误的“一小时后”。提醒时间戳、系统闹钟时间在保存、旋转及重开前后保持一致。
 
@@ -81,3 +81,17 @@
 执行过程中，首次 PowerShell 未给带点号的 Gradle 属性加整体引号，参数被拆开；随后改为固定测试类的独立配置。初次复用包含小组件宿主的完整验收配置时，Lint 出现 MissingClass 和 MissingPermission 额外诊断。最终改用独立标题测试包，并在**原始生产配置**重新 clean 构建得到 0 error、133 warning；本轮最终结果全部来自该生产 APK。[初始参数错误](reminder-header-recheck-evidence/20261203-0f050ed/logs/initial-cli-error.log)与[初始完整夹具配置输出](reminder-header-recheck-evidence/20261203-0f050ed/logs/initial-full-fixture-build.log)保留供追溯。未为消除诊断改动同步生产代码。
 
 本次覆盖提醒标题相关场景及其实际时间保存/调度，没有据此宣称已验证所有机型、后台节电或远端同步行为。本次“提醒标题修复复测”结论为通过。
+
+## C 同学的独立协助复核（保留 develop 已提交记录）
+
+以下为苏可的独立执行结果，B 的 42 项设备断言与 15 张截图均来自前述 B 本人运行，两个运行的数字分别记录。
+
+| 项目 | C 已提交的实际结果 |
+| --- | --- |
+| 验收提交 SHA | `0f050ed946e731a694a755455a791a8155aae4fb`（PR #7 HEAD） |
+| 日期、设备及 Android 版本 | 2026-12-03；Pixel_2 / sdk_gphone64_x86_64；Android API 36；设备 GMT；JDK 21.0.10 / AGP 8.7.3 / Gradle 8.9 / compileSdk 34 |
+| clean assembleDebug lintDebug | BUILD SUCCESSFUL in 1m 13s；40 actionable tasks: 40 executed |
+| lint error / warning | XML 独立计数：0 Error / 132 Warning |
+| 自动检查 | 提醒套件 51/51、源码检查 8/8、JVM 时间边界 26/26 |
+
+C 的完整原始日志、新截图及数据库/AlarmManager 时间戳协助复核见 [苏可复测记录](members/c/pr7-recheck/README.md)。本段保留其已有结果，不计入 B 的独立场景统计。

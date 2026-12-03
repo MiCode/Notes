@@ -1,0 +1,20 @@
+{
+  "tested_commit": "0f050ed946e731a694a755455a791a8155aae4fb",
+  "test_date_beijing": "2026-12-03",
+  "device_timezone": "GMT",
+  "note_id": 4,
+  "test_fixture_preference_date_ms": 1796269140000,
+  "database_alert_date_ms": 1796269140000,
+  "alarm_origWhen_ms": 1796269140000,
+  "alarm_original_time": "2026-12-03 03:39:00.000 GMT",
+  "header_display": "December 3 at 3:39 AM",
+  "database_after_rotation_ms": 1796269140000,
+  "alarm_excerpt": [
+    "RTC_WAKEUP #13: Alarm{c233da1 type 0 origWhen 1796269140000 whenElapsed 7382418 net.micode.notes}",
+    "tag=*walarm*:net.micode.notes/.ui.AlarmReceiver",
+    "type=RTC_WAKEUP origWhen=2026-12-03 03:39:00.000 window=0 exactAllowReason=permission repeatInterval=0 count=0 flags=0x5"
+  ],
+  "capture_method": "adb run-as database base64 export; read-only Python sqlite3 query; dumpsys alarm; uiautomator XML",
+  "database_query": "SELECT _id,alert_date FROM note WHERE _id=4",
+  "database_dump_committed": false
+}
