@@ -1,0 +1,118 @@
+最终整体验收：终端输出摘录
+实际运行：2026-11-24；整理：2026-12-01；负责人：苏可
+验收代码：a9f5e1f0a2205d3ec6faf7024343569572aaa0af
+说明：以下从本次验收会话的终端输出整理，不是完整重定向日志。
+
+[标准构建]
+COMMAND: .\gradlew.bat clean assembleDebug lintDebug --stacktrace
+BUILD SUCCESSFUL in 1m 8s
+40 actionable tasks: 40 executed
+LINT_TOTAL=132
+LINT_ERROR=0
+LINT_WARNING=132
+
+[测试 APK 构建]
+COMMAND: .\gradlew.bat -I tests/pinning/acceptance.gradle assembleDebug assembleDebugAndroidTest --stacktrace
+BUILD SUCCESSFUL in 26s
+52 actionable tasks: 22 executed, 30 up-to-date
+
+[模拟器和安装]
+emulator-5554 device product:sdk_gphone64_x86_64 model:sdk_gphone64_x86_64 device:emu64xa
+API=36 BOOT=1 MODEL=sdk_gphone64_x86_64
+应用 APK: Performing Streamed Install / Success
+测试 APK: Performing Streamed Install / Success
+
+[组长主验收：实际运行输出]
+COMMAND: adb -s emulator-5554 shell am instrument -w net.micode.notes.tests.pin/net.micode.notes.tests.PinInstrumentation
+PASS v2-to-v5-version
+PASS v2-row-preserved
+PASS v2-edit-time-preserved
+PASS v2-default-unpinned
+PASS v2-body-preserved
+PASS v3-to-v5-version
+PASS v3-row-preserved
+PASS v3-edit-time-preserved
+PASS v3-default-unpinned
+PASS v3-body-preserved
+PASS v4-to-v5-version
+PASS v4-row-preserved
+PASS v4-edit-time-preserved
+PASS v4-default-unpinned
+PASS v4-body-preserved
+PASS new-note-default-unpinned
+PASS single-pin-count
+PASS single-pin-persisted
+PASS pin-preserves-edit-time
+PASS pin-preserves-sync-flag
+PASS batch-pin-count
+PASS batch-pin-persisted
+PASS batch-unpin-count
+PASS batch-unpin-persisted
+PASS empty-selection
+PASS system-folders-rejected
+PASS ordinary-folder-rejected
+PASS trashed-note-rejected
+PASS trashed-note-stays-unpinned
+PASS pinned-sorts-before-newer
+PASS folders-remain-before-pinned-notes
+PASS list-projection-has-pinned
+PASS list-model-pinned
+PASS separate-pin-icon-visible
+PASS reminder-icon-still-visible
+PASS selected-note-in-real-list
+PASS unpin-menu-dispatch
+PASS activity-unpin-async-handler
+PASS A-word-count-preserved
+PASS B-reminder-saved-on-pinned-note
+PASS reminder-preserves-pinned-state
+PASS B-cancel-reminder-on-pinned-note
+PASS cancel-preserves-pinned-state
+PIN ACCEPTANCE: 43 passed; retained fixture id=1
+
+[强停后的重启验收：实际运行输出]
+COMMAND: adb -s emulator-5554 shell am force-stop net.micode.notes
+COMMAND: adb -s emulator-5554 shell am instrument -w -e mode restart net.micode.notes.tests.pin/net.micode.notes.tests.PinInstrumentation
+PASS pin-survives-process-restart
+PASS restart-edit-time-preserved
+RESTART ACCEPTANCE: 2 passed
+
+[界面实际核验摘录]
+冷启动：Status: ok / LaunchState: COLD / Activity: net.micode.notes/.ui.NotesListActivity
+TotalTime: 2412 / WaitTime: 2418
+EDITOR_TEXT=abc123<NEWLINE>XYZ
+WORD_COUNT=Characters: 9
+快捷提醒选项：In 2 hours / Tomorrow at 9:00 AM / In one week / Custom date and time
+ALERT_TEXT=In 1 hour
+WORD_COUNT_AFTER_REMINDER=Characters: 9
+ALERT_TEXT_AFTER_CANCEL=
+WORD_COUNT_AFTER_CANCEL=Characters: 9
+ROTATION=1
+LANDSCAPE_TEXT=abc123<NEWLINE>XYZ
+LANDSCAPE_COUNT=Characters: 9
+PINNED_TITLE_PRESENT=True
+PIN_ICON_PRESENT=True
+PIN_ICON_BOUNDS=[1576,232][1623,279]
+ROTATION=0
+PIN_AFTER_RETURN_PORTRAIT=True
+SETTINGS_TITLE=Settings
+前台：net.micode.notes/.ui.NotesPreferenceActivity
+SYNC_ROUTE_TITLE=Settings
+SYNC_ACCOUNT_VISIBLE=True
+
+[最终应用崩溃筛查摘录]
+NOTES_PROCESS_ID=4524
+ANDROID_RUNTIME_ERRORS=NONE
+NOTES_FATAL_OR_ANR=NONE
+CRASH_BUFFER_NOTES_MATCHES=NONE
+筛查命令：adb logcat -d AndroidRuntime:E '*:S'
+另以包名筛选 logcat 中进程死亡/ANR，并读取 crash buffer。
+这里只记录对应测试观察窗口的结果。
+
+[APK]
+APK_BYTES=1071999
+APK_SHA256=7E5B17BD922A64D91F264E8BF156C78229E3B95C0345A2194C5E899B6BC9A13E
+
+[验收结束时 Git]
+GIT_HEAD=a9f5e1f0a2205d3ec6faf7024343569572aaa0af
+## develop...origin/develop
+当时工作区干净；2026-12-01 材料上传只在个人分支增加 doc/members/c/final-acceptance/。
